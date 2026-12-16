@@ -6,14 +6,14 @@ The goal is to practise the core dbt concepts: **sources, lineage, models, tests
 
 ## Pipeline
 
-```
+```mermaid
 flowchart LR
-    CSV["CSV files<br/>initial-load/"] -->|upload| VOL["Volume<br/>practice.bronze.files"]
-    VOL -->|COPY INTO| BRONZE["bronze<br/>raw tables"]
-    BRONZE -->|"source() · incremental"| SILVERT["silver_t<br/>cleaned tables"]
-    SILVERT -->|"Jinja-generated joins"| SILVERB["silver_b<br/>obt_b (One Big Table)"]
-    SILVERB -->|"ephemeral + snapshot"| DIMS["gold<br/>dim_* (SCD Type 2)"]
-    SILVERB -->|"ref()"| FACT["gold<br/>fact_orders"]
+    CSV["CSV files - initial-load"] -->|upload| VOL["Volume - practice.bronze.files"]
+    VOL -->|COPY INTO| BRONZE["bronze - raw tables"]
+    BRONZE -->|source + incremental| SILVERT["silver_t - cleaned tables"]
+    SILVERT -->|Jinja joins| SILVERB["silver_b - obt_b One Big Table"]
+    SILVERB -->|ephemeral + snapshot| DIMS["gold - dim tables, SCD Type 2"]
+    SILVERB -->|ref| FACT["gold - fact_orders"]
 ```
 
 | **Layer** | **Schema** | **What it holds** | **Built by** |
